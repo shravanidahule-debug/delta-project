@@ -21,7 +21,7 @@ const LocalStrategy = require ("passport-local");
 const User = require("./models/user.js");
 //if(process.env.NODE_ENV != "production"){
 //require('dotenv').config();
-//}
+
 const dbUrl = process.env.ATLASDB_URL;
 //const mongo = mongodb://127.0.0.1:27017/wanderlust;
 main().then(() => {
@@ -65,9 +65,12 @@ const sessionOptions = {
     },
 };
 
-app.get("/", (req,res) => {
-    res.send("i am root node");
+app.get("/", (req, res) => {
+    res.redirect("/listings");
 });
+//app.get("/", (req,res) => {
+  //  res.send("i am root node");
+//});
 
 
 app.use(session(sessionOptions));
